@@ -2300,3 +2300,227 @@ div.payment_box {
     border: none !important;
     display: block;
 }
+
+/* =====================================================================
+   v1.4.0 — Làm gọn giao diện thanh toán (PC / tablet / điện thoại)
+   Đặt cuối file để ghi đè các quy tắc cũ.
+   ===================================================================== */
+:root {
+    --cc-radius: 14px;
+    --cc-border-color: #eceef2;
+    --cc-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(16, 24, 40, .06);
+}
+
+form.woocommerce-checkout .cc-card {
+    border: 1px solid var(--cc-border-color);
+    border-radius: var(--cc-radius);
+    box-shadow: var(--cc-shadow);
+    padding: 24px;
+}
+
+form.woocommerce-checkout .cc-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cc-border-color);
+}
+
+/* PC: 2 cột. Cột phải không "dính" vì có QR + nút đặt hàng, dễ dài hơn màn hình. */
+@media (min-width: 992px) {
+    html body form.woocommerce-checkout {
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 400px) !important;
+        column-gap: 32px !important;
+        max-width: 1280px;
+    }
+    .cc-right-col {
+        position: static !important;
+        align-self: start;
+        gap: 20px;
+    }
+}
+
+/* QR chuyển khoản: căn giữa, chữ nằm dưới (WooCommerce mặc định đẩy ảnh sang phải) */
+.cc-payment-card .cc-bacs-qr-wrap {
+    margin-bottom: 12px !important;
+}
+.cc-payment-card .cc-bacs-qr-wrap img {
+    float: none !important;
+    display: block;
+    width: 100%;
+    max-width: 200px !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+}
+.cc-payment-card .cc-bacs-qr-wrap p {
+    margin: 0;
+}
+.cc-payment-card .cc-bacs-desc-text p {
+    margin: 0 0 6px;
+}
+
+/* Tổng tiền */
+.cc-summary-card .cc-totals-table,
+.cc-summary-card .cc-totals-table tfoot {
+    display: block;
+    width: 100%;
+}
+.cc-summary-card .cc-totals-table tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+}
+.cc-summary-card .cc-totals-table tr th,
+.cc-summary-card .cc-totals-table tr td {
+    padding: 0 !important;
+    background: transparent !important;
+}
+.cc-summary-card .cc-totals-table .order-total {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px dashed #d9dde3 !important;
+}
+.cc-summary-card .cc-totals-table .order-total td {
+    padding-top: 0 !important;
+    font-size: 20px !important;
+}
+.cc-summary-card .cc-totals-table .order-total th {
+    padding-top: 0 !important;
+}
+
+/* Phương thức thanh toán */
+.cc-payment-card #payment {
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+.cc-payment-card #payment ul.payment_methods {
+    list-style: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.cc-payment-card #payment ul.payment_methods > li.wc_payment_method {
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    border: 1.5px solid var(--cc-border-color);
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s, background .2s;
+}
+.cc-payment-card #payment ul.payment_methods > li.wc_payment_method:has(input:checked) {
+    border-color: var(--cc-primary-color);
+    background: var(--cc-primary-alpha);
+}
+.cc-payment-card #payment ul.payment_methods > li > label {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+}
+.cc-payment-card #payment ul.payment_methods > li > input[type="radio"] {
+    accent-color: var(--cc-primary-color);
+    margin-right: 8px;
+}
+.cc-payment-card #payment .payment_box {
+    margin: 10px 0 0 !important;
+    padding: 12px 14px !important;
+    border-radius: 10px;
+    background: #f8fafc !important;
+    color: var(--cc-text-muted);
+    font-size: 13px;
+}
+.cc-payment-card #payment .payment_box::before {
+    display: none !important;
+}
+.cc-payment-card #payment .woocommerce-info {
+    margin: 0;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* Nút đặt hàng: dùng màu chính của plugin (Tùy chỉnh hiển thị) */
+.cc-place-order,
+.cc-card .form-row.place-order {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0 0 !important;
+    padding: 0 !important;
+}
+.cc-place-order .woocommerce-privacy-policy-text,
+.cc-place-order .woocommerce-terms-and-conditions-wrapper {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cc-text-muted);
+}
+.cc-place-order .woocommerce-privacy-policy-text p {
+    margin: 0;
+}
+html body #place_order {
+    order: 2;
+    display: block;
+    width: 100% !important;
+    min-height: 54px;
+    margin: 0 !important;
+    padding: 16px 20px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    background: var(--cc-primary-color) !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: .3px !important;
+    text-transform: none !important;
+    box-shadow: 0 8px 18px -6px var(--cc-primary-color) !important;
+    transition: transform .15s, background .2s, box-shadow .2s !important;
+}
+html body #place_order:hover {
+    background: var(--cc-primary-hover) !important;
+    transform: translateY(-1px) !important;
+    filter: none;
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 991px) {
+    html body form.woocommerce-checkout {
+        padding: 24px 20px !important;
+        max-width: 760px;
+    }
+    .cc-right-col {
+        margin-top: 20px !important;
+        gap: 20px;
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 639px) {
+    html body form.woocommerce-checkout {
+        padding: 16px 12px !important;
+    }
+    #customer_details,
+    .cc-right-col {
+        gap: 14px !important;
+    }
+    .cc-right-col {
+        margin-top: 14px !important;
+    }
+    form.woocommerce-checkout .cc-card {
+        padding: 18px 16px;
+        border-radius: 12px;
+    }
+    form.woocommerce-checkout .cc-card-title {
+        font-size: 15px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+    }
+    html body #place_order {
+        min-height: 52px;
+        font-size: 15px !important;
+    }
+}
