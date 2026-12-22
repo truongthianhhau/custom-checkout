@@ -6,7 +6,26 @@ Plugin WordPress tùy biến trang thanh toán WooCommerce cho thị trường V
 - Cài đặt: nén thư mục `custom-checkout/` thành `.zip` → **Plugins → Cài mới → Tải plugin lên**.
 - Cấu hình: **WooCommerce → Custom Checkout**.
 
+## Tự cập nhật (từ 1.4.0)
+
+Plugin tự kiểm tra **GitHub Releases** của repo này. Mỗi lần ra bản mới:
+
+1. Sửa code, tăng `Version:` trong `custom-checkout.php` **và** `CC_VERSION` (ví dụ `1.4.1`).
+2. Đẩy lên nhánh `main`.
+3. Trên GitHub: **Releases → Draft a new release**, tag `v1.4.1`, ghi thay đổi, **Publish release**.
+4. Các site đang cài sẽ thấy bản mới trong **Plugins** (tối đa ~6 giờ, hoặc bấm *Kiểm tra cập nhật* ở dòng plugin) → **Cập nhật ngay**. Có thể bật *Tự động cập nhật*.
+
+Repo **riêng tư**: mỗi site cần GitHub token (Fine-grained, chỉ repo này, quyền *Contents: Read-only*) nhập ở **Cài đặt → Custom Checkout cập nhật**, hoặc `define( 'CC_GITHUB_TOKEN', '...' );` trong `wp-config.php`. Repo **công khai** thì không cần token.
+
+Lưu ý: lần đầu lên 1.4.0 phải cài tay (tải zip lên). Từ đó trở đi chỉ cần bấm cập nhật. Tên thư mục plugin trên site (`custom-checkout` hay `custom-checkout-main`) được giữ nguyên khi cập nhật.
+
 ## Thay đổi
+
+### 1.4.0
+- **Tự cập nhật từ GitHub Releases** (`includes/class-cc-updater.php`).
+- **Sửa mất nút "Đặt hàng"** ở trang thanh toán khi bố cục đã lưu không có thẻ *Phương thức thanh toán*: thẻ này nay luôn được thêm, nút đặt hàng luôn nằm ở thẻ cuối cột phải.
+- **Làm lại giao diện giỏ hàng**: bỏ khung viền lồng trong thẻ tổng tiền ("hộp trong hộp"), bố cục 2 cột gọn trên PC, tablet xếp 1 cột (ưu đãi + tổng tiền cạnh nhau), điện thoại mỗi sản phẩm 1 dòng gọn.
+- **Làm gọn trang thanh toán**: thẻ đồng bộ, cột phải dính khi cuộn, phương thức thanh toán dạng ô chọn, nút đặt hàng dùng màu chính trong *Tùy chỉnh hiển thị*; căn chỉnh lại cho tablet và điện thoại.
 
 ### 1.3.4
 - **Sửa lỗi trang thanh toán gọi AJAX liên tục.** Trước đây mỗi lần `updated_checkout` plugin gọi `wc_fragment_refresh`; WooCommerce lại `update_checkout` sau mỗi lần fragments làm mới, nên trang gửi `update_order_review` + `get_refreshed_fragments` khoảng mỗi giây không dừng. Nay chỉ làm mới fragments một lần sau khi khách đổi số lượng / xoá sản phẩm (`assets/js/checkout-frontend.js`).

@@ -2,7 +2,9 @@
 /**
  * Plugin Name: Custom WooCommerce Checkout
  * Description: Tùy biến trang thanh toán WooCommerce với giao diện hiện đại và quản lý các trường thông tin.
- * Version: 1.3.4
+ * Version: 1.4.0
+ * Requires PHP: 7.4
+ * Update URI: https://github.com/truongthianhhau/custom-checkout
  * Author: HoangBuu
  * Text Domain: custom-checkout
  */
@@ -14,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Define Plugin Constants
 define( 'CC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'CC_VERSION', '1.3.4' );
+define( 'CC_VERSION', '1.4.0' );
 
 register_activation_hook( __FILE__, 'cc_plugin_activate' );
 
@@ -25,6 +27,12 @@ function cc_plugin_activate() {
     if ( function_exists( 'cc_notifications_activation_flush' ) ) {
         cc_notifications_activation_flush();
     }
+}
+
+// Tự cập nhật từ GitHub Releases (chạy cả khi WooCommerce chưa bật).
+require_once CC_PLUGIN_DIR . 'includes/class-cc-updater.php';
+if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+    new CC_Updater( __FILE__ );
 }
 
 // Check if WooCommerce is active
