@@ -1,6 +1,6 @@
 <?php
 /**
- * Email Addresses — HT Checkout (địa chỉ từng dòng, không gộp một cục).
+ * Email Addresses — HT ShopKit (địa chỉ từng dòng, không gộp một cục).
  *
  * @package Custom_Checkout
  * @version 1.0.0
