@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: Custom WooCommerce Checkout
+ * Plugin Name: HT Checkout
  * Description: Tùy biến trang thanh toán WooCommerce với giao diện hiện đại và quản lý các trường thông tin.
- * Version: 1.4.1
+ * Version: 1.5.0
  * Requires PHP: 7.4
  * Update URI: https://github.com/truongthianhhau/custom-checkout
- * Author: HoangBuu
+ * Author: HT
  * Text Domain: custom-checkout
  */
 
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Define Plugin Constants
 define( 'CC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'CC_VERSION', '1.4.1' );
+define( 'CC_VERSION', '1.5.0' );
 
 register_activation_hook( __FILE__, 'cc_plugin_activate' );
 
@@ -56,6 +56,7 @@ require_once CC_PLUGIN_DIR . 'includes/class-cc-email-customizer.php';
 require_once CC_PLUGIN_DIR . 'includes/class-cc-vat-calculator.php';
 require_once CC_PLUGIN_DIR . 'includes/class-cc-telegram.php';
 require_once CC_PLUGIN_DIR . 'includes/class-cc-payment-rules.php';
+require_once CC_PLUGIN_DIR . 'includes/class-cc-contact-price.php';
 require_once CC_PLUGIN_DIR . 'includes/class-cc-product-reviews.php';
 
 // Load Account Modules (Migrated from Custom Account WooCommerce)
