@@ -37,8 +37,8 @@ class CC_Admin_Settings {
     public function add_plugin_menu() {
         add_submenu_page(
             'woocommerce',
-            'Custom Checkout Settings',
-            'Custom Checkout',
+            'HT Checkout Settings',
+            'HT Checkout',
             'manage_woocommerce',
             'custom-checkout-settings',
             array( $this, 'render_settings_page' )
@@ -214,7 +214,7 @@ class CC_Admin_Settings {
             <div class="cc-admin-sidebar">
                 <div class="cc-admin-logo">
                     <span class="cc-logo-icon">🚀</span>
-                    <h1>Custom Checkout</h1>
+                    <h1>HT Checkout</h1>
                     <span class="cc-version">v<?php echo CC_VERSION; ?></span>
                 </div>
                 <div class="cc-admin-nav">
