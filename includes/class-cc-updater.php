@@ -8,7 +8,7 @@
  *  3. Các website đang cài plugin sẽ thấy "Có phiên bản mới" trong Plugins → bấm Cập nhật.
  *
  * Repo riêng tư (private): nhập GitHub token (quyền đọc nội dung repo) ở
- * Cài đặt → HT Checkout cập nhật, hoặc khai báo trong wp-config.php:
+ * Cài đặt → HT ShopKit cập nhật, hoặc khai báo trong wp-config.php:
  *     define( 'CC_GITHUB_TOKEN', 'github_pat_...' );
  */
 
@@ -303,21 +303,21 @@ class CC_Updater {
         if ( is_array( $release ) && ! empty( $release['version'] ) ) {
             $newer = version_compare( $release['version'], CC_VERSION, '>' );
             $msg   = $newer
-                ? sprintf( 'HT Checkout: có phiên bản mới %s (đang dùng %s). Bấm "Cập nhật ngay" bên dưới.', $release['version'], CC_VERSION )
-                : sprintf( 'HT Checkout: đang dùng bản mới nhất (%s).', CC_VERSION );
+                ? sprintf( 'HT ShopKit: có phiên bản mới %s (đang dùng %s). Bấm "Cập nhật ngay" bên dưới.', $release['version'], CC_VERSION )
+                : sprintf( 'HT ShopKit: đang dùng bản mới nhất (%s).', CC_VERSION );
             echo '<div class="notice notice-' . ( $newer ? 'warning' : 'success' ) . ' is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
         } else {
-            $msg = 'HT Checkout: không đọc được bản phát hành trên GitHub';
+            $msg = 'HT ShopKit: không đọc được bản phát hành trên GitHub';
             $msg .= $error ? ' (lỗi ' . $error . ').' : '.';
-            $msg .= ' Nếu repo để riêng tư, hãy nhập GitHub token ở Cài đặt → HT Checkout cập nhật.';
+            $msg .= ' Nếu repo để riêng tư, hãy nhập GitHub token ở Cài đặt → HT ShopKit cập nhật.';
             echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
         }
     }
 
     public function add_settings_page() {
         add_options_page(
-            'HT Checkout cập nhật',
-            'HT Checkout cập nhật',
+            'HT ShopKit cập nhật',
+            'HT ShopKit cập nhật',
             'manage_options',
             'cc-updater',
             array( $this, 'render_settings_page' )
@@ -331,7 +331,7 @@ class CC_Updater {
         $release   = get_site_transient( self::CACHE_KEY );
         ?>
         <div class="wrap">
-            <h1>HT Checkout – Cập nhật từ GitHub</h1>
+            <h1>HT ShopKit – Cập nhật từ GitHub</h1>
             <p>Phiên bản đang dùng: <strong><?php echo esc_html( CC_VERSION ); ?></strong>
             <?php if ( is_array( $release ) && ! empty( $release['version'] ) ) : ?>
                 · Bản mới nhất trên GitHub: <strong><?php echo esc_html( $release['version'] ); ?></strong>

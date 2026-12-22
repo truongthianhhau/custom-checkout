@@ -187,7 +187,7 @@ class CC_Product_Reviews {
             return;
         }
         echo '<div class="notice notice-warning"><p>';
-        esc_html_e( 'HT Checkout: Đã bật đánh giá sản phẩm. Nên tắt plugin DevVN Woocommerce Reviews để tránh trùng giao diện.', 'custom-checkout' );
+        esc_html_e( 'HT ShopKit: Đã bật đánh giá sản phẩm. Nên tắt plugin DevVN Woocommerce Reviews để tránh trùng giao diện.', 'custom-checkout' );
         echo '</p></div>';
     }
 

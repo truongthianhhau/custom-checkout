@@ -216,7 +216,7 @@ class CC_Contact_Price {
 		$settings[] = array(
 			'title' => 'Sản phẩm không có giá (giá liên hệ)',
 			'type'  => 'title',
-			'desc'  => 'Sản phẩm để trống ô giá vẫn thêm được vào giỏ hàng và đặt hàng; giá hiển thị là "Liên hệ". Shop báo giá cho khách sau khi nhận đơn. (HT Checkout)',
+			'desc'  => 'Sản phẩm để trống ô giá vẫn thêm được vào giỏ hàng và đặt hàng; giá hiển thị là "Liên hệ". Shop báo giá cho khách sau khi nhận đơn. (HT ShopKit)',
 			'id'    => 'cc_noprice_options',
 		);
 		$settings[] = array(

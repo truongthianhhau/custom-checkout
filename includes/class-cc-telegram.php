@@ -375,11 +375,11 @@ class CC_Telegram {
             $ok = self::send_message_with_credentials(
                 $token_override,
                 $chat_override,
-                "✅ <b>HT Checkout</b>\n" . esc_html__( 'Kết nối Telegram thành công.', 'custom-checkout' )
+                "✅ <b>HT ShopKit</b>\n" . esc_html__( 'Kết nối Telegram thành công.', 'custom-checkout' )
             );
         } else {
             $ok = self::send_message(
-                "✅ <b>HT Checkout</b>\n" . esc_html__( 'Kết nối Telegram thành công.', 'custom-checkout' )
+                "✅ <b>HT ShopKit</b>\n" . esc_html__( 'Kết nối Telegram thành công.', 'custom-checkout' )
             );
         }
 

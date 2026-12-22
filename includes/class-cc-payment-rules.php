@@ -1,7 +1,7 @@
 <?php
 /**
  * Payment rules: force bank transfer (bacs) for orders above a threshold.
- * Settings: HT Checkout → Thanh toán → "Bắt buộc chuyển khoản".
+ * Settings: HT ShopKit → Thanh toán → "Bắt buộc chuyển khoản".
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
