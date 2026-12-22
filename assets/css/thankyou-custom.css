@@ -737,3 +737,45 @@ html body .woocommerce-order ul.woocommerce-thankyou-order-details::before {
         padding: 14px 0 10px;
     }
 }
+
+/* v1.5.1 — Chi tiết đơn hàng: tên sản phẩm chiếm hết chỗ trống, tối đa 2 dòng */
+html body .woocommerce-order table.woocommerce-table--order-details td.product-name {
+    flex: 1 1 0 !important;
+}
+html body .woocommerce-order .cc-order-item-content {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+}
+html body .woocommerce-order .cc-order-item-content > *:not(img):not(.cc-order-item-thumb) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+html body .woocommerce-order .cc-order-item-name,
+html body .woocommerce-order .cc-order-item-name a {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    width: auto !important;
+    max-width: none !important;
+    color: #111827;
+    text-decoration: none;
+}
+@media (max-width: 767px) {
+    html body .woocommerce-order table.woocommerce-table--order-details tr {
+        gap: 10px;
+    }
+    html body .woocommerce-order .cc-order-item-content {
+        gap: 10px;
+    }
+    html body .woocommerce-order td.product-name .product-quantity {
+        font-size: 12px;
+        padding: 2px 8px;
+    }
+    html body .woocommerce-order table.woocommerce-table--order-details td.product-total {
+        font-size: 13.5px;
+    }
+}

@@ -1161,3 +1161,74 @@ body.cc-custom-cart .woocommerce-notices-wrapper .woocommerce-message .button {
         column-gap: 14px;
     }
 }
+/* =====================================================================
+   v1.5.1 — Giỏ hàng điện thoại giống thẻ "Sản phẩm" ở trang thanh toán:
+   ảnh bên trái; bên phải là tên (tối đa 2 dòng) rồi số lượng + thành tiền; nút xoá góc phải.
+   ===================================================================== */
+@media (max-width: 767px) {
+    body.cc-custom-cart .shop_table.cart tbody tr.cart_item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name  name"
+            "qty   total";
+        row-gap: 10px;
+        min-height: 92px;
+        padding: 14px 40px 14px 90px !important;
+    }
+    body.cc-custom-cart .shop_table.cart td.product-name,
+    body.cc-custom-cart .shop_table.cart td.product-name .cc-cart-item-info-wrap,
+    body.cc-custom-cart .shop_table.cart td.product-name .cc-cart-item-details {
+        position: static !important;
+        display: block !important;
+    }
+    body.cc-custom-cart .shop_table.cart td.product-name .cc-cart-item-thumb {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        margin: 0;
+    }
+    body.cc-custom-cart .cc-cart-item-thumb img {
+        width: 64px !important;
+        height: 64px !important;
+        max-width: 64px !important;
+        border-radius: 10px;
+        object-fit: cover;
+        display: block;
+    }
+    body.cc-custom-cart .cc-cart-item-name,
+    body.cc-custom-cart .cc-cart-item-name a {
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        line-height: 1.4 !important;
+        color: #111827 !important;
+    }
+    body.cc-custom-cart .shop_table.cart td.product-quantity {
+        justify-self: start;
+    }
+    body.cc-custom-cart .shop_table.cart td.product-subtotal {
+        align-self: center;
+    }
+    body.cc-custom-cart .product-subtotal .woocommerce-Price-amount {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+    }
+    body.cc-custom-cart .shop_table.cart td.product-remove {
+        top: 12px !important;
+        right: 8px !important;
+    }
+    body.cc-custom-cart .product-remove .remove {
+        color: #9ca3af !important;
+    }
+    body.cc-custom-cart .cc-cart-qty-picker {
+        height: 34px;
+        padding: 0 4px;
+    }
+    body.cc-custom-cart .cc-qty-btn {
+        width: 28px;
+        height: 28px;
+    }
+    body.cc-custom-cart .cc-qty-input {
+        width: 32px;
+        font-size: 15px;
+    }
+}
