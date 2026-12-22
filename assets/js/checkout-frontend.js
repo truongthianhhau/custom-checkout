@@ -112,11 +112,10 @@ jQuery(function($) {
         },
         payment_card: function() {
             const $slot = $('#cc-slot-payment_card');
-            if (!$slot.length) return;
             const $paymentSource = $('#payment');
-            
+
             // 1. Move #payment if it's in the hidden source
-            if ($paymentSource.length && !$slot.find('#payment').length) {
+            if ($slot.length && $paymentSource.length && !$slot.find('#payment').length) {
                 $slot.empty();
                 const $paymentCard = $('<div class="cc-card cc-payment-card"></div>');
                 $paymentCard.append('<h3 class="cc-card-title">Phương thức thanh toán</h3>');
@@ -124,16 +123,18 @@ jQuery(function($) {
                 $slot.append($paymentCard);
             }
 
-            // 2. Always move the .place-order button to the summary_card slot
+            // 2. Always move the .place-order button into the LAST card of the right column
+            //    (summary or payment card, whichever comes later), so it never stays
+            //    inside the hidden #order_review source.
             const $buttonWrap = $('#payment .place-order');
-            const $summaryCard = $('.cc-summary-card');
-            if ($summaryCard.length && $buttonWrap.length) {
-                // Remove any old button in summary card first to avoid duplicates
-                $summaryCard.find('.place-order').remove();
-                $summaryCard.append($buttonWrap);
+            let $target = $('.cc-right-col').find('.cc-summary-card, .cc-payment-card').last();
+            if (!$target.length) $target = $('.cc-right-col');
+            if ($target.length && $buttonWrap.length) {
+                $target.find('.place-order').not($buttonWrap).remove();
+                $target.append($buttonWrap.addClass('cc-place-order'));
             }
-            
-            addPaymentIcons($slot);
+
+            if ($slot.length) addPaymentIcons($slot);
         },
         user_info: function() {
             const $slot = $('#cc-slot-user_info');
@@ -282,10 +283,19 @@ jQuery(function($) {
 
             const defaultLayout = {
                 left: [{id:'user_info',enabled:true},{id:'shipping_info',enabled:true},{id:'product_card',enabled:true},{id:'vat_card',enabled:true},{id:'order_comments',enabled:true}],
-                right: [{id:'coupon_card',enabled:true},{id:'summary_card',enabled:true}]
+                right: [{id:'coupon_card',enabled:true},{id:'summary_card',enabled:true},{id:'payment_card',enabled:true}]
             };
 
-            const layoutData = (cc_params.checkout_layout && cc_params.checkout_layout.left) ? cc_params.checkout_layout : defaultLayout;
+            const layoutData = (cc_params.checkout_layout && cc_params.checkout_layout.left)
+                ? JSON.parse(JSON.stringify(cc_params.checkout_layout))
+                : defaultLayout;
+            layoutData.right = layoutData.right || [];
+            // Layouts saved before payment_card existed would hide the payment methods
+            // and the "Đặt hàng" button: always make sure the card is there.
+            const knownIds = layoutData.left.concat(layoutData.right).map(function(i) { return i.id; });
+            if (knownIds.indexOf('payment_card') === -1) {
+                layoutData.right.push({id:'payment_card',enabled:true});
+            }
 
             // 1. Initialize Slots ONCE
             if (!$('form.checkout').hasClass('cc-layout-initialized')) {
