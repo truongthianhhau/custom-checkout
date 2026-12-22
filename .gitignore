@@ -1,0 +1,6 @@
+*.bak*
+*.backup.*
+temp_ref/
+.DS_Store
+Thumbs.db
+*.zip
