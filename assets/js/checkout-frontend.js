@@ -3,7 +3,7 @@ jQuery(function($) {
     if ($('form.checkout').length === 0) return;
 
     // Checkout Frontend JS
-    console.log('HT Checkout Loaded: v1.5.0 (Dynamic Layout)');
+    console.log('HT ShopKit Loaded: v1.5.0 (Dynamic Layout)');
 
     // ─────────────────────────────────────────────────
     // HELPERS
