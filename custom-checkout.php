@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom WooCommerce Checkout
  * Description: Tùy biến trang thanh toán WooCommerce với giao diện hiện đại và quản lý các trường thông tin.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Requires PHP: 7.4
  * Update URI: https://github.com/truongthianhhau/custom-checkout
  * Author: HoangBuu
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Define Plugin Constants
 define( 'CC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'CC_VERSION', '1.4.0' );
+define( 'CC_VERSION', '1.4.1' );
 
 register_activation_hook( __FILE__, 'cc_plugin_activate' );
 

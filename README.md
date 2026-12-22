@@ -21,6 +21,12 @@ Lưu ý: lần đầu lên 1.4.0 phải cài tay (tải zip lên). Từ đó tr�
 
 ## Thay đổi
 
+### 1.4.1
+- **Trang "Đặt hàng thành công"**: 2 cột — *Thông tin đơn hàng* (dạng nhãn – giá trị) bên trái, *mã QR* bên phải; điện thoại xếp chồng. Chi tiết đơn hàng thành danh sách gọn, bỏ dòng "Cảm ơn bạn…" trùng lặp.
+- **Thẻ Sản phẩm ở trang thanh toán (điện thoại/tablet nhỏ)**: bỏ thanh tiêu đề xám trống, nút xoá ở góc phải, số lượng và thành tiền cùng 1 hàng.
+- **Nút số lượng** gọn hơn trên điện thoại (giỏ hàng + thanh toán).
+- Giỏ hàng trên điện thoại gọn thêm.
+
 ### 1.4.0
 - **Tự cập nhật từ GitHub Releases** (`includes/class-cc-updater.php`).
 - **Sửa mất nút "Đặt hàng"** ở trang thanh toán khi bố cục đã lưu không có thẻ *Phương thức thanh toán*: thẻ này nay luôn được thêm, nút đặt hàng luôn nằm ở thẻ cuối cột phải.
