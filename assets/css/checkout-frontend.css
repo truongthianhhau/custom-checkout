@@ -1,4 +1,4 @@
-/* Custom WooCommerce Checkout Premium Styling */
+/* HT Checkout Premium Styling */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese');
 
 *,
@@ -2564,10 +2564,39 @@ form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-input {
     font-size: 14px;
 }
 
-/* Tablet nhỏ + điện thoại: mỗi sản phẩm 1 hàng gọn, bỏ thanh tiêu đề xám trống */
-@media (max-width: 768px) {
+/* v1.5.0 — Tên sản phẩm dài: tối đa 2 dòng ở mọi cỡ màn hình */
+html body .cc-product-card .cc-item-name-mobile {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+/* iPad / tablet / điện thoại (≤1199px): mỗi sản phẩm 1 hàng gọn, bỏ thanh tiêu đề xám trống.
+   Bảng nhiều cột chỉ dùng trên màn hình rộng, tránh tên dài bị bóp mỗi chữ 1 dòng. */
+@media (max-width: 1199px) {
+    html body .cc-product-card .cc-product-table,
+    html body .cc-product-card .cc-product-table tbody {
+        display: block !important;
+        width: 100% !important;
+    }
     html body .cc-product-card .cc-product-table thead {
         display: none !important;
+    }
+    html body .cc-product-card tr.cc-product-row td.cc-td-price,
+    html body .cc-product-card tr.cc-product-row td.cc-td-qty,
+    html body .cc-product-card tr.cc-product-row td.cc-td-total {
+        display: none !important;
+    }
+    html body .cc-product-card tr.cc-product-row td.cc-td-product {
+        padding: 0 !important;
+    }
+    html body .cc-product-card .cc-item-info {
+        display: flex !important;
+        flex-direction: column !important;
     }
     html body .cc-product-card tr.cc-product-row {
         position: relative;
@@ -2661,5 +2690,32 @@ form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-input {
         min-width: 26px;
         font-size: 14px;
         font-weight: 600;
+    }
+}
+
+/* v1.5.0 — Icon thùng rác cho nút xoá (WooCommerce lọc mất thẻ <svg> trong tên sản phẩm nên nút bị trống) */
+.cc-item-remove:empty::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3Cline x1='10' y1='11' x2='10' y2='17'/%3E%3Cline x1='14' y1='11' x2='14' y2='17'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3Cline x1='10' y1='11' x2='10' y2='17'/%3E%3Cline x1='14' y1='11' x2='14' y2='17'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html body .cc-product-card .cc-item-remove {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af !important;
+}
+html body .cc-product-card .cc-item-remove:hover {
+    color: #ef4444 !important;
+}
+/* Thành tiền màu đỏ đồng nhất ở mọi cỡ màn hình */
+@media (max-width: 1199px) {
+    html body .cc-product-card .cc-item-price-mobile {
+        color: var(--cc-danger, #ef4444) !important;
+        font-weight: 700 !important;
     }
 }

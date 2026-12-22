@@ -479,3 +479,13 @@
 
 
 
+
+/* v1.5.0 — Bỏ bóng xám của giỏ hàng nổi (bị lộ thành vệt xám ở mép phải khi đang đóng) */
+#cc-cart-drawer,
+.cc-cart-drawer {
+    box-shadow: none !important;
+}
+.cc-cart-drawer:not(.cc-show) {
+    visibility: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0s linear 0.4s;
+}
