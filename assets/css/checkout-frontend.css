@@ -2524,3 +2524,142 @@ html body #place_order:hover {
         font-size: 15px !important;
     }
 }
+
+/* =====================================================================
+   v1.4.1 — Thẻ "Sản phẩm" ở trang thanh toán gọn hơn
+   ===================================================================== */
+/* Bộ chọn số lượng dạng viên thuốc, giống giỏ hàng */
+form.woocommerce-checkout .cc-checkout-qty-picker {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0 !important;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: 3px;
+    background: #fff;
+}
+form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #f3f4f6 !important;
+    color: #374151 !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-btn:hover {
+    background: var(--cc-primary-color) !important;
+    color: #fff !important;
+}
+form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-input {
+    min-width: 32px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Tablet nhỏ + điện thoại: mỗi sản phẩm 1 hàng gọn, bỏ thanh tiêu đề xám trống */
+@media (max-width: 768px) {
+    html body .cc-product-card .cc-product-table thead {
+        display: none !important;
+    }
+    html body .cc-product-card tr.cc-product-row {
+        position: relative;
+        display: block !important;
+        padding: 14px 34px 14px 0 !important;
+        border-bottom: 1px solid #f1f3f6 !important;
+    }
+    html body .cc-product-card tr.cc-product-row:last-child {
+        border-bottom: 0 !important;
+    }
+    html body .cc-product-card tr.cc-product-row td.cc-td-remove {
+        position: absolute;
+        top: 12px;
+        right: 0;
+        margin: 0 !important;
+        width: 30px !important;
+    }
+    html body .cc-product-card .cc-item-remove {
+        color: #9ca3af !important;
+        background: transparent !important;
+        border: 0 !important;
+        padding: 4px !important;
+    }
+    html body .cc-product-card .cc-item-remove:hover {
+        color: #ef4444 !important;
+    }
+    html body .cc-product-card tr.cc-product-row td.cc-td-product {
+        display: block !important;
+        width: 100% !important;
+    }
+    html body .cc-product-card .cc-item-product-wrap {
+        display: flex !important;
+        align-items: flex-start;
+        gap: 12px !important;
+    }
+    html body .cc-product-card .cc-item-thumb,
+    html body .cc-product-card .cc-item-thumb img {
+        flex: 0 0 56px !important;
+        width: 56px !important;
+        height: 56px !important;
+        object-fit: cover !important;
+        border-radius: 10px !important;
+    }
+    html body .cc-product-card .cc-item-info {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 8px !important;
+    }
+    html body .cc-product-card .cc-item-name-mobile {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+        margin: 0 !important;
+    }
+    html body .cc-product-card .cc-item-meta-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin: 0 !important;
+    }
+    html body .cc-product-card .cc-item-price-mobile {
+        flex: 0 0 auto !important;
+        margin-left: auto;
+        text-align: right !important;
+        font-size: 15px !important;
+        white-space: nowrap;
+    }
+}
+
+/* v1.4.1 — Nút số lượng gọn trên điện thoại (trang thanh toán) */
+@media (max-width: 767px) {
+    form.woocommerce-checkout .cc-checkout-qty-picker {
+        height: 30px;
+        padding: 0 2px;
+    }
+    form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-btn {
+        width: 26px !important;
+        height: 26px !important;
+        min-width: 26px;
+        background: transparent !important;
+        color: #6b7280 !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+    }
+    form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-btn:hover {
+        background: #f3f4f6 !important;
+        color: #111827 !important;
+    }
+    form.woocommerce-checkout .cc-checkout-qty-picker .cc-qty-input {
+        min-width: 26px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}

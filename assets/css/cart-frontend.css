@@ -1023,3 +1023,64 @@ body.cc-custom-cart .product-remove .remove:hover {
         right: 14px !important;
     }
 }
+
+/* v1.4.1 — Điện thoại: gọn thêm */
+@media (max-width: 767px) {
+    body.cc-custom-cart .shop_table.cart tbody tr.cart_item {
+        padding: 14px 42px 14px 14px !important;
+        row-gap: 10px;
+    }
+    body.cc-custom-cart .cc-cart-item-thumb img {
+        width: 56px;
+        height: 56px;
+        max-width: 56px !important;
+    }
+    body.cc-custom-cart .cc-cart-item-info-wrap {
+        gap: 12px;
+    }
+    body.cc-custom-cart .cc-cart-item-name,
+    body.cc-custom-cart .cc-cart-item-name a {
+        font-size: 13.5px;
+    }
+    body.cc-custom-cart .shop_table.cart td.product-remove {
+        top: 10px !important;
+        right: 6px !important;
+    }
+    body.cc-custom-cart .product-remove .remove {
+        color: #9ca3af !important;
+    }
+    body.cc-custom-cart .cc-cart-header {
+        margin-bottom: 14px;
+    }
+    body.cc-custom-cart .cc-cart-columns-wrapper {
+        gap: 14px;
+    }
+}
+
+/* v1.4.1 — Nút số lượng gọn trên điện thoại (giỏ hàng) */
+@media (max-width: 767px) {
+    body.cc-custom-cart .cc-cart-qty-picker {
+        height: 30px;
+        padding: 0 2px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+    }
+    body.cc-custom-cart .cc-qty-btn {
+        width: 26px;
+        height: 26px;
+        background: transparent;
+        color: #6b7280;
+        font-size: 15px;
+        font-weight: 400;
+    }
+    body.cc-custom-cart .cc-qty-btn:hover {
+        background: #f3f4f6;
+        color: #111827;
+    }
+    body.cc-custom-cart .cc-qty-input {
+        width: 28px;
+        height: 26px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
